@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angebot {{ANGEBOTSNUMMER}}</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --schwarz: #0f0f0f;
+    --dunkelgrau: #1c1c1c;
+    --mittelgrau: #4a4a4a;
+    --hellgrau: #e8e8e8;
+    --hintergrund: #f5f4f1;
+    --akzent: #c0392b;
+    --weiss: #ffffff;
+    --schrift: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  body {
+    font-family: var(--schrift);
+    background: var(--hintergrund);
+    color: var(--schwarz);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .seite {
+    max-width: 794px;
+    margin: 0 auto;
+    background: var(--weiss);
+    min-height: 1123px;
+    padding: 0;
+    position: relative;
+  }
+
+  /* KOPFZEILE */
+  .kopf {
+    background: var(--schwarz);
+    padding: 36px 48px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .firma-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--weiss);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .firma-name span {
+    color: var(--akzent);
+  }
+
+  .firma-kontakt {
+    font-size: 11px;
+    color: #999;
+    margin-top: 6px;
+    line-height: 1.7;
+  }
+
+  .angebots-badge {
+    text-align: right;
+  }
+
+  .angebots-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #666;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .angebots-nr {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--weiss);
+    margin-top: 4px;
+  }
+
+  .angebots-datum {
+    font-size: 11px;
+    color: #999;
+    margin-top: 4px;
+  }
+
+  /* ROTER STREIFEN */
+  .akzent-streifen {
+    height: 4px;
+    background: var(--akzent);
+  }
+
+  /* INHALT */
+  .inhalt {
+    padding: 40px 48px;
+  }
+
+  /* EMPFÄNGER & META */
+  .meta-bereich {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+  }
+
+  .empfaenger-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mittelgrau);
+    margin-bottom: 10px;
+  }
+
+  .empfaenger-firma {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--schwarz);
+  }
+
+  .empfaenger-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--mittelgrau);
+    margin-top: 2px;
+  }
+
+  .meta-tabelle {
+    text-align: right;
+  }
+
+  .meta-zeile {
+    display: flex;
+    justify-content: flex-end;
+    gap: 24px;
+    margin-bottom: 6px;
+  }
+
+  .meta-key {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mittelgrau);
+  }
+
+  .meta-value {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--schwarz);
+    min-width: 100px;
+    text-align: right;
+  }
+
+  /* BETREFF */
+  .betreff-bereich {
+    background: var(--hintergrund);
+    border-left: 3px solid var(--akzent);
+    padding: 14px 20px;
+    margin-bottom: 32px;
+  }
+
+  .betreff-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mittelgrau);
+    margin-bottom: 4px;
+  }
+
+  .betreff-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--schwarz);
+  }
+
+  /* ANREDETEXT */
+  .anredetext {
+    font-size: 13px;
+    color: var(--mittelgrau);
+    margin-bottom: 28px;
+    line-height: 1.7;
+  }
+
+  /* POSITIONSTABELLE */
+  .tabellen-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mittelgrau);
+    margin-bottom: 12px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0;
+  }
+
+  thead tr {
+    background: var(--schwarz);
+    color: var(--weiss);
+  }
+
+  thead th {
+    padding: 11px 14px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  thead th:last-child,
+  thead th:nth-child(3),
+  thead th:nth-child(4) {
+    text-align: right;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--hellgrau);
+  }
+
+  tbody tr:nth-child(even) {
+    background: #fafafa;
+  }
+
+  tbody td {
+    padding: 12px 14px;
+    font-size: 12.5px;
+    color: var(--schwarz);
+    vertical-align: top;
+  }
+
+  .pos-nr {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--mittelgrau);
+    white-space: nowrap;
+  }
+
+  .pos-beschreibung {
+    font-weight: 500;
+  }
+
+  td.rechts {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  td.einheit {
+    text-align: right;
+    color: var(--mittelgrau);
+    font-size: 11px;
+  }
+
+  /* SUMMENBEREICH */
+  .summen-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0;
+    border-top: 2px solid var(--schwarz);
+  }
+
+  .summen-block {
+    width: 260px;
+  }
+
+  .summen-zeile {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 14px;
+    font-size: 12.5px;
+    border-bottom: 1px solid var(--hellgrau);
+  }
+
+  .summen-zeile.netto {
+    color: var(--mittelgrau);
+  }
+
+  .summen-zeile.mwst {
+    color: var(--mittelgrau);
+    font-size: 11.5px;
+  }
+
+  .summen-zeile.gesamt {
+    background: var(--schwarz);
+    color: var(--weiss);
+    font-weight: 700;
+    font-size: 14px;
+    border-bottom: none;
+  }
+
+  .summen-zeile .betrag {
+    font-family: var(--mono);
+    font-weight: 600;
+  }
+
+  .summen-zeile.gesamt .betrag {
+    color: var(--akzent);
+    font-size: 16px;
+  }
+
+  /* KONDITIONEN */
+  .konditionen {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  .kondition-box {
+    background: var(--hintergrund);
+    padding: 14px 16px;
+    border-top: 2px solid var(--hellgrau);
+  }
+
+  .kondition-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mittelgrau);
+    margin-bottom: 5px;
+  }
+
+  .kondition-wert {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--schwarz);
+  }
+
+  /* ANMERKUNGEN */
+  .anmerkungen {
+    margin-top: 28px;
+    padding: 16px 20px;
+    border: 1px solid var(--hellgrau);
+    border-radius: 2px;
+  }
+
+  .anmerkungen-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mittelgrau);
+    margin-bottom: 8px;
+  }
+
+  .anmerkungen-text {
+    font-size: 12px;
+    color: var(--mittelgrau);
+    line-height: 1.7;
+  }
+
+  /* UNTERSCHRIFT */
+  .unterschrift-bereich {
+    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .schlusstext {
+    font-size: 12.5px;
+    color: var(--mittelgrau);
+    max-width: 340px;
+    line-height: 1.7;
+  }
+
+  .unterschrift-block {
+    text-align: center;
+  }
+
+  .unterschrift-linie {
+    width: 200px;
+    border-top: 1px solid var(--schwarz);
+    margin: 0 auto 8px;
+  }
+
+  .unterschrift-text {
+    font-size: 11px;
+    color: var(--mittelgrau);
+  }
+
+  .unterschrift-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--schwarz);
+  }
+
+  /* FUSSZEILE */
+  .fuss {
+    margin-top: 40px;
+    padding: 20px 48px;
+    border-top: 1px solid var(--hellgrau);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .fuss-firma {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--schwarz);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .fuss-info {
+    font-size: 10px;
+    color: #aaa;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  /* DRUCKOPTIMIERUNG */
+  @media print {
+    body { background: white; }
+    .seite { box-shadow: none; margin: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="seite">
+
+  <!-- KOPFZEILE -->
+  <div class="kopf">
+    <div>
+      <div class="firma-name">{{FIRMA_NAME}}<span>.</span></div>
+      <div class="firma-kontakt">
+        {{FIRMA_STRASSE}} · {{FIRMA_PLZ}} {{FIRMA_ORT}}<br>
+        {{FIRMA_TEL}} · {{FIRMA_EMAIL}}
+      </div>
+    </div>
+    <div class="angebots-badge">
+      <div class="angebots-label">Angebot</div>
+      <div class="angebots-nr">{{ANGEBOTSNUMMER}}</div>
+      <div class="angebots-datum">{{DATUM}}</div>
+    </div>
+  </div>
+  <div class="akzent-streifen"></div>
+
+  <!-- INHALT -->
+  <div class="inhalt">
+
+    <!-- EMPFÄNGER & META -->
+    <div class="meta-bereich">
+      <div>
+        <div class="empfaenger-label">Auftraggeber</div>
+        <div class="empfaenger-firma">{{KUNDEN_FIRMA}}</div>
+        <div class="empfaenger-name">{{KUNDEN_NAME}}</div>
+      </div>
+      <div class="meta-tabelle">
+        <div class="meta-zeile">
+          <span class="meta-key">Angebots-Nr.</span>
+          <span class="meta-value">{{ANGEBOTSNUMMER}}</span>
+        </div>
+        <div class="meta-zeile">
+          <span class="meta-key">Datum</span>
+          <span class="meta-value">{{DATUM}}</span>
+        </div>
+        <div class="meta-zeile">
+          <span class="meta-key">Gültig bis</span>
+          <span class="meta-value">{{GUELTIG_BIS}}</span>
+        </div>
+        <div class="meta-zeile">
+          <span class="meta-key">Bearbeiter</span>
+          <span class="meta-value">{{BEARBEITER}}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BETREFF -->
+    <div class="betreff-bereich">
+      <div class="betreff-label">Betreff</div>
+      <div class="betreff-text">Angebot: {{PROJEKT_BEZEICHNUNG}}</div>
+    </div>
+
+    <!-- ANREDETEXT -->
+    <div class="anredetext">
+      Sehr geehrte Damen und Herren,<br><br>
+      vielen Dank für Ihre Anfrage. Gerne unterbreiten wir Ihnen folgendes Angebot für
+      <strong>{{PROJEKT_BEZEICHNUNG}}</strong>:
+    </div>
+
+    <!-- POSITIONSTABELLE -->
+    <div class="tabellen-label">Leistungspositionen</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:44px">Pos.</th>
+          <th>Beschreibung</th>
+          <th style="width:60px">Menge</th>
+          <th style="width:50px">Einh.</th>
+          <th style="width:90px">Einzelpreis</th>
+          <th style="width:90px">Gesamtpreis</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="pos-nr">01</td>
+          <td class="pos-beschreibung">{{POS1_BESCHREIBUNG}}</td>
+          <td class="rechts">{{POS1_MENGE}}</td>
+          <td class="einheit">{{POS1_EINHEIT}}</td>
+          <td class="rechts">{{POS1_EINZELPREIS}} €</td>
+          <td class="rechts">{{POS1_GESAMTPREIS}} €</td>
+        </tr>
+        <tr>
+          <td class="pos-nr">02</td>
+          <td class="pos-beschreibung">{{POS2_BESCHREIBUNG}}</td>
+          <td class="rechts">{{POS2_MENGE}}</td>
+          <td class="einheit">{{POS2_EINHEIT}}</td>
+          <td class="rechts">{{POS2_EINZELPREIS}} €</td>
+          <td class="rechts">{{POS2_GESAMTPREIS}} €</td>
+        </tr>
+        <tr>
+          <td class="pos-nr">03</td>
+          <td class="pos-beschreibung">{{POS3_BESCHREIBUNG}}</td>
+          <td class="rechts">{{POS3_MENGE}}</td>
+          <td class="einheit">{{POS3_EINHEIT}}</td>
+          <td class="rechts">{{POS3_EINZELPREIS}} €</td>
+          <td class="rechts">{{POS3_GESAMTPREIS}} €</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- SUMMEN -->
+    <div class="summen-wrapper">
+      <div class="summen-block">
+        <div class="summen-zeile netto">
+          <span>Nettobetrag</span>
+          <span class="betrag">{{NETTO}} €</span>
+        </div>
+        <div class="summen-zeile mwst">
+          <span>Mehrwertsteuer 19 %</span>
+          <span class="betrag">{{MWST}} €</span>
+        </div>
+        <div class="summen-zeile gesamt">
+          <span>Gesamtbetrag</span>
+          <span class="betrag">{{GESAMT}} €</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- KONDITIONEN -->
+    <div class="konditionen">
+      <div class="kondition-box">
+        <div class="kondition-label">Zahlungsziel</div>
+        <div class="kondition-wert">{{ZAHLUNGSZIEL}}</div>
+      </div>
+      <div class="kondition-box">
+        <div class="kondition-label">Angebot gültig bis</div>
+        <div class="kondition-wert">{{GUELTIG_BIS}}</div>
+      </div>
+      <div class="kondition-box">
+        <div class="kondition-label">Lieferzeit</div>
+        <div class="kondition-wert">{{LIEFERZEIT}}</div>
+      </div>
+    </div>
+
+    <!-- ANMERKUNGEN (optional) -->
+    <div class="anmerkungen">
+      <div class="anmerkungen-label">Anmerkungen</div>
+      <div class="anmerkungen-text">{{ANMERKUNGEN}}</div>
+    </div>
+
+    <!-- UNTERSCHRIFT -->
+    <div class="unterschrift-bereich">
+      <div class="schlusstext">
+        Wir freuen uns auf Ihren Auftrag und stehen für Rückfragen jederzeit gerne zur Verfügung.
+        Mit freundlichen Grüßen,
+      </div>
+      <div class="unterschrift-block">
+        <div class="unterschrift-linie"></div>
+        <div class="unterschrift-name">{{BEARBEITER}}</div>
+        <div class="unterschrift-text">{{FIRMA_NAME}}</div>
+      </div>
+    </div>
+
+  </div><!-- /inhalt -->
+
+  <!-- FUSSZEILE -->
+  <div class="fuss">
+    <div class="fuss-firma">{{FIRMA_NAME}}</div>
+    <div class="fuss-info">
+      {{FIRMA_STRASSE}} · {{FIRMA_PLZ}} {{FIRMA_ORT}}<br>
+      {{FIRMA_EMAIL}} · {{FIRMA_TEL}}
+    </div>
+  </div>
+
+</div><!-- /seite -->
+</body>
+</html>
